@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMT Rate Calculator</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <main class="container">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">Business Utility</p>
+            <h1>TMT Rate Calculator</h1>
+            <p class="subtitle">
+              Convert <strong>Basic → Final</strong> and <strong>Final → Basic</strong>
+              with CD, transport, labour and GST.
+            </p>
+          </div>
+          <div class="hero-badge">PWA</div>
+        </div>
+
+        <div class="tab-switcher">
+          <button class="tab-btn active" id="tabBasicBtn" onclick="showTab('basicTab')">
+            Basic → Final
+          </button>
+          <button class="tab-btn" id="tabFinalBtn" onclick="showTab('finalTab')">
+            Final → Basic
+          </button>
+        </div>
+      </div>
+
+      <!-- BASIC TO FINAL -->
+      <section class="calc-card active-tab" id="basicTab">
+        <div class="section-header">
+          <h2>Basic Rate → Final Rate</h2>
+          <p>Enter base values to calculate net and final rate with GST.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="input-box">
+            <label>Basic Rate</label>
+            <input type="number" id="basic" placeholder="e.g. 38800" />
+          </div>
+
+          <div class="input-box">
+            <label>Conversion</label>
+            <input type="number" id="conversion" placeholder="e.g. 5500" />
+          </div>
+
+          <div class="input-box">
+            <label>CD %</label>
+            <input type="number" id="cd" placeholder="e.g. 1.5" />
+          </div>
+
+          <div class="input-box">
+            <label>Transport</label>
+            <input type="number" id="transport" placeholder="e.g. 1300" />
+          </div>
+
+          <div class="input-box">
+            <label>Labour</label>
+            <input type="number" id="labour" placeholder="e.g. 170" />
+          </div>
+
+          <div class="input-box">
+            <label>GST %</label>
+            <input type="number" id="gst" placeholder="e.g. 18" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="primary-btn" onclick="calculateFinalRate()">Calculate Final Rate</button>
+          <button class="secondary-btn" onclick="clearFields()">Clear</button>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-label">CD Amount</span>
+            <span class="result-value" id="cdAmount">₹ 0.00</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Net Before GST</span>
+            <span class="result-value" id="netBeforeGST">₹ 0.00</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">GST Amount</span>
+            <span class="result-value" id="gstAmount">₹ 0.00</span>
+          </div>
+          <div class="result-card highlight">
+            <span class="result-label">Final Rate</span>
+            <span class="result-value" id="finalRate">₹ 0.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL TO BASIC -->
+      <section class="calc-card" id="finalTab">
+        <div class="section-header">
+          <h2>Final Rate → Basic Rate</h2>
+          <p>Reverse-calculate the basic rate from final rate including GST.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="input-box">
+            <label>Final Rate</label>
+            <input type="number" id="finalInput" placeholder="e.g. 53222.13" />
+          </div>
+
+          <div class="input-box">
+            <label>Conversion</label>
+            <input type="number" id="conversion2" placeholder="e.g. 5500" />
+          </div>
+
+          <div class="input-box">
+            <label>CD %</label>
+            <input type="number" id="cd2" placeholder="e.g. 1.5" />
+          </div>
+
+          <div class="input-box">
+            <label>Transport</label>
+            <input type="number" id="transport2" placeholder="e.g. 1300" />
+          </div>
+
+          <div class="input-box">
+            <label>Labour</label>
+            <input type="number" id="labour2" placeholder="e.g. 170" />
+          </div>
+
+          <div class="input-box">
+            <label>GST %</label>
+            <input type="number" id="gst2" placeholder="e.g. 18" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="primary-btn" onclick="calculateBasicRate()">Calculate Basic Rate</button>
+          <button class="secondary-btn" onclick="clearFields()">Clear</button>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <span class="result-label">CD Amount</span>
+            <span class="result-value" id="cdAmount2">₹ 0.00</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Net Before GST</span>
+            <span class="result-value" id="netBeforeGST2">₹ 0.00</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">GST Amount</span>
+            <span class="result-value" id="gstAmount2">₹ 0.00</span>
+          </div>
+          <div class="result-card highlight">
+            <span class="result-label">Basic Rate</span>
+            <span class="result-value" id="basicRateResult">₹ 0.00</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
